@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Bengali', Arial, sans-serif;
+    font-size: 10.5px;
+    color: #2c3e50;
+    margin: 0;
+    padding: 0;
+  }
+  .report-header {
+    text-align: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2c3e50;
+  }
+  .report-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: #1a2837;
+  }
+  .report-date {
+    font-size: 10px;
+    color: #6b7787;
+    margin: 0;
+  }
+  .filter-row {
+    margin: 8px 0 10px 0;
+    font-size: 9.5px;
+    line-height: 1.6;
+  }
+  .filter-tag {
+    display: inline-block;
+    background: #eef2f8;
+    border: 1px solid #c8d2e2;
+    border-radius: 3px;
+    padding: 2px 7px;
+    margin-right: 4px;
+    margin-bottom: 3px;
+    color: #34495e;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th {
+    background: #2c3e50;
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 5px 6px;
+    font-size: 10px;
+    border: 1px solid #1a2837;
+  }
+  td {
+    border: 1px solid #c8d2e2;
+    padding: 4px 6px;
+    vertical-align: top;
+    word-wrap: break-word;
+  }
+  tbody tr:nth-child(even) td {
+    background: #f7f9fc;
+  }
+  .col-ser    { width: 4%;  text-align: center; }
+  .col-name   { width: 12%; }
+  .col-rel    { width: 9%; }
+  .col-occ    { width: 11%; }
+  .col-occd   { width: 13%; }
+  .col-rname  { width: 12%; }
+  .col-rabid  { width: 8%; }
+  .col-svc    { width: 8%;  text-align: right; }
+  .col-rank   { width: 9%; }
+  .col-org    { width: 14%; }
+  .empty {
+    text-align: center;
+    padding: 30px;
+    color: #9aa5b7;
+    font-style: italic;
+  }
+  .dash { color: #aab3c2; }
+</style>
+</head>
+<body>
+  <div class="report-header">
+    <h1 class="report-title">{{title}}</h1>
+    <p class="report-date">{{date}}</p>
+  </div>
+
+  {{#if filters.length}}
+  <div class="filter-row">
+    {{#each filters}}<span class="filter-tag">{{this}}</span>{{/each}}
+  </div>
+  {{/if}}
+
+  <table>
+    <thead>
+      <tr>
+        <th class="col-ser">{{labels.ser}}</th>
+        <th class="col-name">{{labels.familyMemberName}}</th>
+        <th class="col-rel">{{labels.relation}}</th>
+        <th class="col-occ">{{labels.occupation}}</th>
+        <th class="col-occd">{{labels.occupationDetails}}</th>
+        <th class="col-rname">{{labels.rabMemberName}}</th>
+        <th class="col-rabid">{{labels.rabId}}</th>
+        <th class="col-svc">{{labels.serviceId}}</th>
+        <th class="col-rank">{{labels.rank}}</th>
+        <th class="col-org">{{labels.motherOrg}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rows}}
+      <tr>
+        <td class="col-ser">{{ser}}</td>
+        <td class="col-name">{{familyMemberName}}</td>
+        <td class="col-rel">{{relation}}</td>
+        <td class="col-occ">{{occupation}}</td>
+        <td class="col-occd">{{occupationDetails}}</td>
+        <td class="col-rname">{{name}}</td>
+        <td class="col-rabid">{{rabid}}</td>
+        <td class="col-svc">{{serviceId}}</td>
+        <td class="col-rank">{{rank}}</td>
+        <td class="col-org">{{orgName}}</td>
+      </tr>
+      {{else}}
+      <tr><td class="empty" colspan="10">No data</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+</body>
+</html>

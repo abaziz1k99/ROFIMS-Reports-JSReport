@@ -1,0 +1,26 @@
+{
+  "httpPort": 5488,
+  "store": { "provider": "fs" },
+  "blobStorage": { "provider": "fs" },
+  "logger": {
+    "console": { "transport": "console", "level": "info" }
+  },
+  "extensions": {
+    "express": {
+      "cors": {
+        "enabled": true,
+        "origin": "*",
+        "methods": "GET,POST,OPTIONS",
+        "allowedHeaders": "Content-Type,Authorization"
+      }
+    },
+    "fs-store": {
+      "dataDirectory": "data"
+    },
+    "chrome-pdf": {
+      "launchOptions": {
+        "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+      }
+    }
+  }
+}

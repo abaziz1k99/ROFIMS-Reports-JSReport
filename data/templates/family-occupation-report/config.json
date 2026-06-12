@@ -1,0 +1,17 @@
+{
+  "name": "family-occupation-report",
+  "engine": "handlebars",
+  "recipe": "chrome-pdf",
+  "chrome": {
+    "format": "A4",
+    "landscape": true,
+    "marginTop": "0.6cm",
+    "marginBottom": "0.6cm",
+    "marginLeft": "0.6cm",
+    "marginRight": "0.6cm",
+    "printBackground": true,
+    "displayHeaderFooter": true,
+    "headerTemplate": "<span></span>",
+    "footerTemplate": "<div style='font-size:9px;color:#888;width:100%;text-align:center;'>Page <span class='pageNumber'></span> of <span class='totalPages'></span></div>"
+  }
+}

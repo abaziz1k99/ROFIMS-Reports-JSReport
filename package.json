@@ -1,0 +1,12 @@
+{
+  "name": "rofims-jsreport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JsReport CE server for ROFIMS - trial integration (family-occupation report).",
+  "scripts": {
+    "start": "start.cmd"
+  },
+  "dependencies": {
+    "jsreport": "^4.7.0"
+  }
+}
