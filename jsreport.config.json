@@ -3,9 +3,38 @@
   "store": { "provider": "fs" },
   "blobStorage": { "provider": "fs" },
   "logger": {
-    "console": { "transport": "console", "level": "info" }
+    "console": { "transport": "console", "level": "info" },
+    "file": {
+      "transport": "file",
+      "level": "info",
+      "filename": "logs/reporter.log",
+      "maxSize": 10485760,
+      "maxFiles": 5
+    },
+    "error": {
+      "transport": "file",
+      "level": "error",
+      "filename": "logs/error.log",
+      "maxSize": 10485760,
+      "maxFiles": 5
+    }
+  },
+  "reportTimeout": 60000,
+  "templatingEngines": {
+    "strategy": "in-process",
+    "numberOfWorkers": 2,
+    "timeout": 10000
+  },
+  "chrome": {
+    "strategy": "chrome-pool",
+    "numberOfWorkers": 2,
+    "timeout": 30000
   },
   "extensions": {
+    "profiler": {
+      "maxProfilesHistory": 50,
+      "cleanupInterval": "10m"
+    },
     "express": {
       "cors": {
         "enabled": true,
