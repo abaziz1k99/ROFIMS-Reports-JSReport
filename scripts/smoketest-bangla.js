@@ -1,6 +1,6 @@
-// Smoke-test: send Bangla data through the docx pipeline, verify the chars
+﻿// Smoke-test: send Bangla data through the docx pipeline, verify the chars
 // survive into word/document.xml (not converted to '?') AND that the table row
-// run elements pick up cs="Nirmala UI" so Word will render them.
+// run elements pick up cs="SolaimanLipi" so Word will render them.
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
@@ -47,7 +47,7 @@ function postJson(body) {
         { key: 'orgName',          label: 'মাতৃ সংস্থা',             width: '13%' },
     ];
     const GRAY = '#E4E9F2';
-    const FONT = 'Nirmala UI';
+    const FONT = 'SolaimanLipi';
     const th = `background:#F7F9FC;color:#8A96B0;font-family:${FONT};font-size:9pt;font-weight:bold;text-transform:uppercase;padding:6px 8px;border:1px solid ${GRAY};text-align:left;`;
     const td = `padding:6px 8px;border:1px solid ${GRAY};color:#1A2744;font-family:${FONT};font-size:10pt;`;
     const tableHtml = `<table style="width:100%;border-collapse:collapse;border:1px solid ${GRAY};font-family:${FONT};">`
@@ -83,13 +83,13 @@ function postJson(body) {
     }
     console.log(`[bangla chars] all ${banglaSamples.length} sample strings found in document.xml`);
 
-    // (2) cs="Nirmala UI" set on the run-fonts — count
-    const csCount = (xml.match(/w:cs="Nirmala UI"/g) || []).length;
-    const asciiCount = (xml.match(/w:ascii="Nirmala UI"/g) || []).length;
-    console.log(`[run fonts] w:ascii="Nirmala UI" appears ${asciiCount} times, w:cs="Nirmala UI" appears ${csCount} times`);
+    // (2) cs="SolaimanLipi" set on the run-fonts — count
+    const csCount = (xml.match(/w:cs="SolaimanLipi"/g) || []).length;
+    const asciiCount = (xml.match(/w:ascii="SolaimanLipi"/g) || []).length;
+    console.log(`[run fonts] w:ascii="SolaimanLipi" appears ${asciiCount} times, w:cs="SolaimanLipi" appears ${csCount} times`);
 
     if (csCount === 0) {
-        console.error('!!! No w:cs="Nirmala UI" found — Word will likely render Bangla as ?');
+        console.error('!!! No w:cs="SolaimanLipi" found — Word will likely render Bangla as ?');
         process.exit(1);
     }
 

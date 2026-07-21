@@ -1,4 +1,4 @@
-/**
+﻿/**
  * One-off generator for the Word "shell" template used by JsReport's docx recipe.
  *
  * Produces: ROFIMS-Frontend/public/assets/jsreport/family-occupation-template.docx
@@ -38,11 +38,11 @@ const {
 const COLOR_TITLE = '0F1F3D';
 const COLOR_MUTED = '8A96B0';
 
-// Nirmala UI ships with Windows 10+ and renders both Latin and Indic scripts
+// SolaimanLipi ships with Windows 10+ and renders both Latin and Indic scripts
 // (Bangla, Devanagari, …) — set it on both `ascii`/`hAnsi` (Latin) and `cs`
 // (complex-script for Bangla) so Word doesn't render Bangla as '?'. Vrinda is
-// the Bangla-specific Windows fallback if Nirmala UI is missing.
-const FONT_NAME = { ascii: 'Nirmala UI', hAnsi: 'Nirmala UI', cs: 'Nirmala UI' };
+// the Bangla-specific Windows fallback if SolaimanLipi is missing.
+const FONT_NAME = { ascii: 'SolaimanLipi', hAnsi: 'SolaimanLipi', cs: 'SolaimanLipi' };
 
 function runText(text, opts = {}) {
     return new TextRun({
