@@ -1,4 +1,7 @@
 node_modules/
 data/storage/
 data/settings/
+data/profiles
+data/fs.version
+data/fs.journal
 *.log
