@@ -59,7 +59,7 @@ function runText(text, opts = {}) {
 const orgTitlePara = new Paragraph({
     alignment: AlignmentType.CENTER,
     spacing: { after: 100 },
-    children: [runText('RAPID ACTION BATTALION', { size: 34, bold: true, color: COLOR_TITLE, spacing: 16 })],
+    children: [runText('SPECIAL RESPONSE BATTALION', { size: 34, bold: true, color: COLOR_TITLE, spacing: 16 })],
 });
 
 const titlePara = new Paragraph({
